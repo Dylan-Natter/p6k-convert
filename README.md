@@ -39,6 +39,15 @@ starters, not defects.
 
 A worked example of the finished artifact: [`example/fieldkit.P6K-SUBMISSION.md`](example/fieldkit.P6K-SUBMISSION.md).
 
+## Optional: install it as a skill (once, then it works from any project)
+
+```sh
+mkdir -p ~/.claude/skills/p6k-convert && curl -fsSL -o ~/.claude/skills/p6k-convert/SKILL.md https://raw.githubusercontent.com/Dylan-Natter/p6k-convert/main/skill/SKILL.md
+```
+
+After that, in any project: `/p6k-convert` (or just say "convert this app to p6k"). The skill
+fetches this pack fresh on each run, so you always get the current procedure.
+
 ## What's in here
 
 ```
