@@ -12,7 +12,7 @@ commit: <git rev-parse --short HEAD, or "n/a">
 generated: <YYYY-MM-DD>
 pack_version: <p6k-convert commit sha the skill ran from>
 counts:
-  tables: <N>
+  tables: <N — source tables, before conversion>
   screens: <N>
   edge_functions: <N>
   loc_counted: <N, method stated in the report>
