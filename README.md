@@ -9,17 +9,16 @@ server. You review the output before anything leaves your machine.
 
 ## The whole flow — three steps
 
-**1. Run** — from your own project directory:
+**1. Run** — open Claude Code in your project's folder and paste one prompt:
 
-```sh
-git clone https://github.com/Dylan-Natter/p6k-convert /tmp/p6k-convert
-cd ~/path/to/your-app
-claude "Convert this app to p6k: follow /tmp/p6k-convert/.claude/skills/p6k-convert/SKILL.md against this directory."
+```
+Clone https://github.com/Dylan-Natter/p6k-convert to a temp folder, then follow its .claude/skills/p6k-convert/SKILL.md against this directory.
 ```
 
-(Equivalent: open Claude Code inside this repo and run `/p6k-convert ~/path/to/your-app`.)
-Claude reads the primer, reads your checkout, asks you at most a couple of questions, and writes
-three files next to your project:
+Claude fetches this toolkit itself — you never run git. (Equivalents: clone this repo yourself
+and run `/p6k-convert ~/path/to/your-app` from inside it.) It reads the primer, reads your
+checkout, and writes three files next to your project — inferring the app name from your project
+and asking questions only if something genuinely can't be determined from the code:
 
 - **`<app>.SPEC.md`** — the contract: your data model classified onto p6k's root objects, plus
   surfaces, access rules, and automation

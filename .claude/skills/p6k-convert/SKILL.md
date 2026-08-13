@@ -56,14 +56,23 @@ Build a working inventory as you go: tables and columns, foreign keys, enums and
 triggers and functions, routes, screens, and any genuine business logic. Keep counts; the report
 needs them.
 
+### Naming the outputs
+
+Infer `<app>` — never ask for it: use `package.json`'s `name` (stripped of scopes/template
+prefixes like `vite_react_shadcn_ts` — if it's a template placeholder, skip it), else the git
+remote's repo name, else the checkout's directory name. Lowercase, hyphenated.
+
 ## Step 4 — Classify, and ask when it's genuinely ambiguous
 
 For each table, decide which root object it is, following `primer/root-objects.md`. Most decisions
 are clear from the columns: a status plus an assignee plus a due date is Work; an owner plus a
 lifecycle status is a Thing.
 
+**Default to zero questions.** Infer everything you can from the code; when you make a judgment
+call, record it in the report's Caveats instead of asking. Running non-interactively (or when the
+user asked not to be interrupted), never ask — choose the reasonable option and disclose it.
 Use `AskUserQuestion` — **at most twice, batching your questions** — only where the answer changes
-the model and you cannot get it from the code:
+the model, you cannot get it from the code, AND a wrong guess would be expensive to unwind:
 
 - **Vocabulary.** What does the business actually call this? The names go into nav and forms, and
   the source's table names are often developer shorthand.
